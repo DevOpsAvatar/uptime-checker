@@ -34,3 +34,9 @@ All sites up (exit code 0):
 Commit history:
 
 ![Git commit history](screenshots/git-log.png)
+
+## JSON output
+
+    python check.py --json
+
+![JSON output](screenshots/json-output.png)
