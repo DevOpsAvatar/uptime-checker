@@ -1,5 +1,7 @@
 import sys        # lets us set the exit code
 import requests   # lets us visit websites
+import argparse   # lets us parse command line arguments
+import json       # lets us print JSON
 
 
 def load_sites(path):
@@ -27,19 +29,26 @@ def check_site(url):
 
 
 def main():
-    any_down = False
-    print(f"{'SITE':<45}{'STATE':<8}{'CODE':<8}TIME (ms)")
+    parser = argparse.ArgumentParser(description="Check whether websites are up.")
+    parser.add_argument("--json", action="store_true", help="print results as JSON")
+    args = parser.parse_args()
 
+    results = []
     for url in load_sites("sites.txt"):
         site, state, code, ms = check_site(url)
-        print(f"{site:<45}{state:<8}{code:<8}{ms}")
-        if state == "DOWN":
-            any_down = True
+        results.append({"site": site, "state": state, "code": code, "time_ms": ms})
 
-    if any_down:
-        sys.exit(1)   # 1 means something is wrong
-    sys.exit(0)       # 0 means all good
+    if args.json:
+        print(json.dumps(results, indent=2))
+    else:
+        print(f"{'SITE':<45}{'STATE':<8}{'CODE':<8}TIME (ms)")
+        for r in results:
+            print(f"{r['site']:<45}{r['state']:<8}{r['code']:<8}{r['time_ms']}")
+
+    if any(r["state"] == "DOWN" for r in results):
+        sys.exit(1)
+    sys.exit(0)
 
 
-if __name__ == "__main__":   # run main() when the file is run directly
+if __name__ == "__main__":
     main()
