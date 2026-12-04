@@ -26,3 +26,11 @@ The script exits with 0 if all sites are up and 1 if any is down.
 ## Output
 
 ![Uptime checker output](screenshots/output.png)
+
+All sites up (exit code 0):
+
+![All sites up](screenshots/all-up.png)
+
+Commit history:
+
+![Git commit history](screenshots/git-log.png)
