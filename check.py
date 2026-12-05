@@ -20,7 +20,7 @@ def load_sites(path):
 def check_site(url):
     checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     try:
-        response = requests.get(url, timeout=TIMEOUT)
+        response = requests.get(url, timeout=TIMEOUT, headers={"User-Agent": "UptimeWatch/1.0 (https://github.com/DevOpsAvatar/uptime-checker)"})
         code = response.status_code
         ms = round(response.elapsed.total_seconds() * 1000)
         state = "UP" if code < 400 else "DOWN"
