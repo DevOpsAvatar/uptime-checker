@@ -40,3 +40,27 @@ Commit history:
     python check.py --json
 
 ![JSON output](screenshots/json-output.png)
+
+## Run with Docker
+
+    docker build -t uptimewatch .
+    mkdir -p results
+    docker run --rm --user "$(id -u):$(id -g)" -v ./results:/app/results uptimewatch
+
+Change the timeout without rebuilding by adding `-e TIMEOUT=2`.
+Change the site list without rebuilding by adding `-v ./sites.txt:/app/sites.txt:ro`.
+`SITES_FILE` and `RESULTS_FILE` can also be set with `-e`.
+
+Every run is appended to `results/history.json`. Example entry:
+
+    {
+      "time": "2026-12-05T08:50:00+00:00",
+      "site": "https://google.com",
+      "state": "UP",
+      "code": 200,
+      "time_ms": 587
+    }
+
+![Normal run](screenshots/week2-normal-run.png)
+![Short timeout](screenshots/week2-timeout.png)
+![History file](screenshots/week2-history.png)
