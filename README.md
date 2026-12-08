@@ -1,5 +1,7 @@
 # Uptime Checker
 
+![Tests](https://github.com/DevOpsAvatar/uptime-checker/actions/workflows/test.yml/badge.svg)
+
 A Python script that checks whether websites are up and how fast they respond.
 
 ## Install
