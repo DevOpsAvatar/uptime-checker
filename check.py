@@ -2,7 +2,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import requests
 
@@ -18,7 +18,7 @@ def load_sites(path):
 
 
 def check_site(url):
-    checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    checked_at = datetime.now(UTC).isoformat(timespec="seconds")
     try:
         response = requests.get(url, timeout=TIMEOUT, headers={"User-Agent": "UptimeWatch/1.0 (https://github.com/DevOpsAvatar/uptime-checker)"})
         code = response.status_code
