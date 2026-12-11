@@ -250,5 +250,47 @@
     "state": "DOWN",
     "code": "-",
     "time_ms": "-"
+  },
+  {
+    "time": "2026-12-11T21:49:46+00:00",
+    "site": "https://google.com",
+    "state": "UP",
+    "code": 200,
+    "time_ms": 55
+  },
+  {
+    "time": "2026-12-11T21:49:46+00:00",
+    "site": "https://github.com",
+    "state": "UP",
+    "code": 200,
+    "time_ms": 14
+  },
+  {
+    "time": "2026-12-11T21:49:46+00:00",
+    "site": "https://python.org",
+    "state": "UP",
+    "code": 200,
+    "time_ms": 15
+  },
+  {
+    "time": "2026-12-11T21:49:46+00:00",
+    "site": "https://wikipedia.org",
+    "state": "UP",
+    "code": 200,
+    "time_ms": 13
+  },
+  {
+    "time": "2026-12-11T21:49:46+00:00",
+    "site": "https://ubuntu.com",
+    "state": "UP",
+    "code": 200,
+    "time_ms": 348
+  },
+  {
+    "time": "2026-12-11T21:49:47+00:00",
+    "site": "https://this-site-does-not-exist.invalid",
+    "state": "DOWN",
+    "code": "-",
+    "time_ms": "-"
   }
 ]
